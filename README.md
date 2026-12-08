@@ -28,7 +28,7 @@ curl http://localhost:8080/api/v1/status
 curl http://localhost:8080/actuator/health
 ```
 
-Stop with `Ctrl+C`, or run `docker compose down` in a second terminal. The API is bound to `127.0.0.1` on the host and the container has no external network access in this initial lab.
+Stop with `Ctrl+C`, or run `docker compose down` in a second terminal. The API is published only on `127.0.0.1` on the host. The app uses a bridge network so the host can reach that published port; containers on this network can make outbound connections. Later labs can put databases and other backend services on a separate internal-only network.
 
 ## Build with Maven
 
@@ -45,6 +45,6 @@ See [the Git workflow](docs/git-workflow.md). Use `main` as the stable branch an
 
 ## Security posture of the local container
 
-The application container runs as a non-root user, drops Linux capabilities, disallows privilege escalation, uses a read-only root filesystem with a small temporary filesystem, applies CPU/memory/process limits, and is placed on an internal Compose network. The host port is loopback-only. These are useful development defaults, not a substitute for production platform hardening, image signing, vulnerability management, secret management, or a deployment threat model.
+The application container runs as a non-root user, drops Linux capabilities, disallows privilege escalation, uses a read-only root filesystem with a small temporary filesystem, applies CPU/memory/process limits, and is published only on the host loopback address. These are useful development defaults, not a substitute for production platform hardening, image signing, vulnerability management, secret management, or a deployment threat model.
 
 Do not put real secrets in Compose files, source control, or captured output. See [SECURITY.md](SECURITY.md).
