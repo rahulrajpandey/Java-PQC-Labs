@@ -18,6 +18,6 @@ jobs:
           java-version: '25'
           cache: maven
       - name: Verify Maven project
-        run: mvn --batch-mode --no-transfer-progress clean verify
+        run: ./mvnw --batch-mode --no-transfer-progress clean verify
       - name: Build container image
         run: docker build --tag settlesafe:ci .

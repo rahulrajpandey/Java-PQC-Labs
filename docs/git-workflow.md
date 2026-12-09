@@ -10,7 +10,7 @@ Use a simple trunk-based workflow:
 
 ## Chapter snapshots
 
-The initial environment-check snapshot is tagged `setup-v1`. After a chapter's code and prose are stable on `main`, create an annotated tag. For example:
+The original environment-check snapshot remains tagged `setup-v1`. The refreshed reader setup, including the Maven Wrapper, is tagged `setup-v2`. Keep both tags unchanged once published. After a chapter's code and prose are stable on `main`, create an annotated tag. For example:
 
 ```sh
 git tag -a ch01-baseline -m "Chapter 1: SettleSafe baseline"
@@ -19,14 +19,13 @@ git push origin ch01-baseline
 
 Readers can check out the matching code with `git switch --detach ch01-baseline`. If you fix a published chapter, make the fix on `main` and create a new tag such as `ch01-baseline.1`; avoid silently rewriting a tag already shared with readers.
 
-## Initial GitHub setup
+## Publishing the setup snapshot
 
-Create an empty GitHub repository named `Java-PQC-Labs` (do not add a README, license, or `.gitignore`, since this local repository already has them). Then connect it and publish the setup tag:
+After pushing the branch, publish the annotated setup tag separately:
 
 ```sh
-git remote add origin https://github.com/<your-user>/Java-PQC-Labs.git
 git push -u origin main
-git push origin setup-v1
+git push origin setup-v2
 ```
 
 Enable branch protection for `main` and require the `build` check before merging. Keep GitHub Actions permissions read-only unless a workflow needs more. Never add a personal access token to the repository or a remote URL.

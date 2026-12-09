@@ -9,7 +9,7 @@ Hands-on Java labs for learning post-quantum cryptography. This repository is th
 - `src/` — the small Spring Boot application used as the chapter-by-chapter starting point.
 - `labs/` — runnable lab instructions organized by chapter.
 - `docs/outputs/` — place for short, sanitized outputs captured while running labs.
-- `docs/` — architecture, workflow, and publishing notes.
+- `docs/` — architecture notes and sanitized lab outputs.
 
 The first milestone is intentionally small: Java 25, current Spring Boot, Maven, a local HTTP API, and a hardened container. Kafka, PQC primitives, certificates, Kubernetes, and cloud examples will arrive as later labs.
 
@@ -24,17 +24,24 @@ The quick start runs the app in a container; you do **not** need Java or Maven i
 - Host port `8080` available.
 - `curl` for the copy/paste commands below. On Windows PowerShell, use `Invoke-RestMethod` as shown below.
 
-Optional for running the app outside Docker: JDK 25 and Maven 3.9 or newer.
+For the quick start, install only Git and Docker with Docker Compose v2, and have internet access. You do **not** need Java or Maven on the host. For the optional host build, install JDK 25; the included Maven Wrapper downloads Maven automatically.
 
-## Quick start: validate the setup tag
+## Where to start
 
-This gives you a known setup snapshot before you begin a chapter. Replace `<your-user>` with the GitHub account that hosts the repository.
+Start from the tested `setup-v2` snapshot. Clone the repository and check out that tag:
 
 ```sh
-git clone https://github.com/<your-user>/Java-PQC-Labs.git
+git clone https://github.com/rahulrajpandey/Java-PQC-Labs.git
 cd Java-PQC-Labs
 git fetch --tags
-git switch --detach setup-v1
+git switch --detach setup-v2
+```
+
+## Quick start
+
+Build and start the application:
+
+```sh
 docker compose up --build -d
 ```
 
@@ -72,25 +79,19 @@ docker compose up --build
 
 The detached checkout lets you run the chapter's exact code without changing it. Press `Ctrl+C` to stop the app, then return to the latest development branch with `git switch main`. To experiment from a tag, create your own branch: `git switch -c my-chapter-experiment ch01-baseline`.
 
-## Format and build with Maven
+## Optional: build on your machine
 
-If you have JDK 25 and Maven 3.9+, Spotless keeps Java formatting consistent. Apply formatting before committing, then `verify` checks it:
+If you have JDK 25, use the included Maven Wrapper. It downloads the pinned Maven version on first run, so a separate Maven installation is not needed:
 
 ```sh
-mvn spotless:apply
-mvn clean verify
+./mvnw spotless:apply
+./mvnw clean verify
 ```
 
-The container build also runs Maven `verify`, so it checks formatting before packaging the runnable image. Spring Boot manages the dependency versions; the POM currently overrides only Tomcat to use the security-fixed 11.0.29 patch until a newer Spring Boot BOM includes it.
-
-## Branching and releases
-
-See [the Git workflow](docs/git-workflow.md). Use `main` as the stable branch and short-lived branches such as `feat/ch03-ml-kem` or `docs/ch01-baseline`. The `setup-v1` tag is the environment-check milestone; tag chapter snapshots (for example, `ch01-baseline`) once their code is reader-ready.
+The container build runs the same `verify` checks before packaging the runnable image. On Windows, use `.\mvnw.cmd` in PowerShell.
 
 ## Security posture of the local container
 
 The application container runs as a non-root user, drops Linux capabilities, disallows privilege escalation, uses a read-only root filesystem with a small temporary filesystem, applies CPU/memory/process limits, and is published only on the host loopback address. These are useful development defaults, not a substitute for production platform hardening, image signing, vulnerability management, secret management, or a deployment threat model.
 
 Do not put real secrets in Compose files, source control, or captured output. See [SECURITY.md](SECURITY.md).
-
-Weekly Dependabot update pull requests are configured for Maven dependencies, Docker base images, and GitHub Actions. Review each update and let the build checks run before merging; also review vulnerability alerts in the repository's Security tab.
