@@ -1,13 +1,8 @@
 # syntax=docker/dockerfile:1
-FROM maven:3.10.0-eclipse-temurin-26-noble AS build
+FROM eclipse-temurin:25-jdk-noble AS build
 WORKDIR /workspace
-# The official Maven image sets this to a directory path. Maven Wrapper treats
-# MAVEN_CONFIG as command-line options, so clear it and use Maven's default
-# ~/.m2 configuration directory instead.
-ENV MAVEN_CONFIG=""
 COPY .mvn/ .mvn/
 COPY mvnw .
-COPY mvnw.cmd .
 COPY pom.xml .
 RUN ./mvnw -B -ntp dependency:go-offline
 COPY src ./src

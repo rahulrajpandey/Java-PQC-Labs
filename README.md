@@ -28,13 +28,13 @@ For the quick start, install only Git and Docker with Docker Compose v2, and hav
 
 ## Where to start
 
-Start from the tested `setup-v2` snapshot. Clone the repository and check out that tag:
+Start from the tested `setup-v2.1` snapshot. Clone the repository and check out that tag:
 
 ```sh
 git clone https://github.com/rahulrajpandey/Java-PQC-Labs.git
 cd Java-PQC-Labs
 git fetch --tags
-git switch --detach setup-v2
+git switch --detach setup-v2.1
 ```
 
 ## Quick start
@@ -45,14 +45,31 @@ Build and start the application:
 docker compose up --build -d
 ```
 
-Check both endpoints:
+Check the status endpoint:
 
 ```sh
-curl --fail http://localhost:8080/actuator/health
 curl --fail http://localhost:8080/api/v1/status
 ```
 
-Expected health response: `{"status":"UP"}`. The status response should identify the SettleSafe `ch01-baseline` milestone. In Windows PowerShell, use:
+Expected response:
+
+```json
+{"application":"SettleSafe","message":"Educational baseline is running","milestone":"ch01-baseline"}
+```
+
+Check the health endpoint:
+
+```sh
+curl --fail http://localhost:8080/actuator/health
+```
+
+Expected response:
+
+```json
+{"groups":["liveness","readiness"],"status":"UP"}
+```
+
+In Windows PowerShell, use:
 
 ```powershell
 Invoke-RestMethod http://localhost:8080/actuator/health

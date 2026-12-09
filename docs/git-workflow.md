@@ -10,7 +10,7 @@ Use a simple trunk-based workflow:
 
 ## Chapter snapshots
 
-The original environment-check snapshot remains tagged `setup-v1`. The refreshed reader setup, including the Maven Wrapper, is tagged `setup-v2`. Keep both tags unchanged once published. After a chapter's code and prose are stable on `main`, create an annotated tag. For example:
+The original environment-check snapshot remains tagged `setup-v1`; the refreshed reader setup is tagged `setup-v2`. The follow-up `setup-v2.1` snapshot adds the Java 25 build image, an HTTP smoke test, and the observed startup outputs in the README. Keep published tags unchanged. After a chapter's code and prose are stable on `main`, create an annotated tag. For example:
 
 ```sh
 git tag -a ch01-baseline -m "Chapter 1: SettleSafe baseline"
@@ -25,7 +25,7 @@ After pushing the branch, publish the annotated setup tag separately:
 
 ```sh
 git push -u origin main
-git push origin setup-v2
+git push origin setup-v2.1
 ```
 
 Enable branch protection for `main` and require the `build` check before merging. Keep GitHub Actions permissions read-only unless a workflow needs more. Never add a personal access token to the repository or a remote URL.
