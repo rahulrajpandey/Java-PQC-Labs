@@ -11,7 +11,7 @@ Hands-on Java labs for learning post-quantum cryptography. This repository is th
 - `docs/outputs/` — place for short, sanitized outputs captured while running labs.
 - `docs/` — architecture, workflow, and publishing notes.
 
-The first milestone is intentionally small: Java 25, Maven, a local HTTP API, and a hardened container. Kafka, PQC primitives, certificates, Kubernetes, and cloud examples will arrive as later labs.
+The first milestone is intentionally small: Java 25, current Spring Boot, Maven, a local HTTP API, and a hardened container. Kafka, PQC primitives, certificates, Kubernetes, and cloud examples will arrive as later labs.
 
 ## Machine prerequisites
 
@@ -81,7 +81,7 @@ mvn spotless:apply
 mvn clean verify
 ```
 
-The container build also runs Maven `verify`, so it checks formatting before packaging the runnable image.
+The container build also runs Maven `verify`, so it checks formatting before packaging the runnable image. Spring Boot manages the dependency versions; the POM currently overrides only Tomcat to use the security-fixed 11.0.29 patch until a newer Spring Boot BOM includes it.
 
 ## Branching and releases
 
@@ -92,3 +92,5 @@ See [the Git workflow](docs/git-workflow.md). Use `main` as the stable branch an
 The application container runs as a non-root user, drops Linux capabilities, disallows privilege escalation, uses a read-only root filesystem with a small temporary filesystem, applies CPU/memory/process limits, and is published only on the host loopback address. These are useful development defaults, not a substitute for production platform hardening, image signing, vulnerability management, secret management, or a deployment threat model.
 
 Do not put real secrets in Compose files, source control, or captured output. See [SECURITY.md](SECURITY.md).
+
+Weekly Dependabot update pull requests are configured for Maven dependencies, Docker base images, and GitHub Actions. Review each update and let the build checks run before merging; also review vulnerability alerts in the repository's Security tab.
