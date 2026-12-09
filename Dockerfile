@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM maven:3.9.11-eclipse-temurin-25-noble AS build
+FROM maven:3.10.0-eclipse-temurin-26-noble AS build
 WORKDIR /workspace
 COPY pom.xml .
 RUN mvn -B -ntp dependency:go-offline
