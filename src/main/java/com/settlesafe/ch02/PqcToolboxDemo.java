@@ -11,7 +11,7 @@ import javax.crypto.KEM;
 import javax.crypto.SecretKey;
 
 /** Runs the Chapter 2 PQC examples using only the Java security APIs. */
-public final class  PqcToolboxDemo {
+public final class PqcToolboxDemo {
   private static final byte[] DEMO_MESSAGE =
       "SettleSafe synthetic payout instruction: order-123 amount-42.00"
           .getBytes(StandardCharsets.UTF_8);
