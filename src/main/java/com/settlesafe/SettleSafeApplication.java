@@ -1,5 +1,6 @@
 package com.settlesafe;
 
+import com.settlesafe.ch02.PqcToolboxDemo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,6 +11,11 @@ public final class SettleSafeApplication {
   private SettleSafeApplication() {}
 
   public static void main(String[] args) {
+    if (args.length == 1 && "ch02".equals(args[0])) {
+      PqcToolboxDemo.main(new String[0]);
+      return;
+    }
+
     SetupStatus status = status();
     LOGGER.info(
         "Setup check started: milestone={}, javaFeatureVersion={}",
