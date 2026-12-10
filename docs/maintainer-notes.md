@@ -6,7 +6,7 @@ This file is for people maintaining the code and publishing chapter snapshots. T
 
 - Use JDK 25 for host-side builds. Maven itself is provided by the checked-in Maven Wrapper (`./mvnw`, or `mvnw.cmd` on Windows).
 - Run `./mvnw spotless:apply` before committing Java changes and `./mvnw clean verify` to check formatting and build the project.
-- For container changes, run `docker compose up --build -d`, check `/actuator/health` and `/api/v1/status`, then stop the stack with `docker compose down`.
+- For container changes, run `docker compose run --build --rm settlesafe` and confirm the setup JSON reports Java 25 and `setup-v3`.
 - The Dockerfile and GitHub Actions workflow use the same wrapper as local development.
 
 ## Dependencies and security
@@ -14,7 +14,8 @@ This file is for people maintaining the code and publishing chapter snapshots. T
 - Dependabot is configured in `.github/dependabot.yml` to open weekly update pull requests for Maven dependencies, Docker base images, and GitHub Actions.
 - Enable **Dependency graph**, **Dependabot alerts**, and **Dependabot security updates** in the GitHub repository's **Settings → Code security and analysis**. The YAML config schedules version-update PRs; the repository setting enables vulnerability alerts and security-fix PRs.
 - Review update PRs and vulnerability alerts. Run CI and inspect dependency changes before merging; do not merge updates blindly.
-- The POM pins Tomcat 11.0.29 until the Spring Boot dependency BOM includes an equivalent or newer security-fixed version. Recheck that override when updating Spring Boot.
+- Keep the setup project free of runtime framework dependencies. Add a framework only in the chapter that first teaches and uses it, and document why it is needed.
+- Application code uses the SLF4J API with Logback as the current backend. When Spring Boot is introduced, let its dependency management align the logging versions and retain the SLF4J calls in application code.
 - Follow [SECURITY.md](../SECURITY.md) for reporting vulnerabilities. This is an educational project and must not handle real financial or personal data.
 
 ## Branches and chapter snapshots
