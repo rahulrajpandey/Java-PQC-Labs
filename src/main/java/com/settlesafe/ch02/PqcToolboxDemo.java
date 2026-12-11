@@ -54,6 +54,12 @@ public final class PqcToolboxDemo {
     signature.update(DEMO_MESSAGE);
     boolean verified = signature.verify(signatureBytes);
 
+    byte[] tamperedMessage = DEMO_MESSAGE.clone();
+    tamperedMessage[tamperedMessage.length - 1] ^= 1;
+    signature.initVerify(signatureKeyPair.getPublic());
+    signature.update(tamperedMessage);
+    boolean tamperedMessageRejected = !signature.verify(signatureBytes);
+
     return new DemoReport(
         Runtime.version().feature(),
         new KemReport(
@@ -70,7 +76,8 @@ public final class PqcToolboxDemo {
             signature.getProvider().getName(),
             signatureKeyPair.getPublic().getEncoded().length,
             signatureBytes.length,
-            verified));
+            verified,
+            tamperedMessageRejected));
   }
 
   public record DemoReport(int javaFeatureVersion, KemReport kem, SignatureReport signature) {
@@ -93,7 +100,8 @@ public final class PqcToolboxDemo {
               "provider": %s,
               "publicKeyEncodingBytes": %d,
               "signatureBytes": %d,
-              "verified": %b
+              "verified": %b,
+              "tamperedMessageRejected": %b
             }
           }
           """
@@ -111,7 +119,8 @@ public final class PqcToolboxDemo {
               jsonString(signature.provider),
               signature.publicKeyEncodingBytes,
               signature.signatureBytes,
-              signature.verified);
+              signature.verified,
+              signature.tamperedMessageRejected);
     }
   }
 
@@ -130,7 +139,8 @@ public final class PqcToolboxDemo {
       String provider,
       int publicKeyEncodingBytes,
       int signatureBytes,
-      boolean verified) {}
+      boolean verified,
+      boolean tamperedMessageRejected) {}
 
   private static String jsonString(String value) {
     return "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";

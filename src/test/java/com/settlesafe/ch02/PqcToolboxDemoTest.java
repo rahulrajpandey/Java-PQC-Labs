@@ -21,6 +21,7 @@ class PqcToolboxDemoTest {
     assertEquals("ML-DSA-65", report.signature().parameterSet());
     assertEquals(3309, report.signature().signatureBytes());
     assertTrue(report.signature().verified());
+    assertTrue(report.signature().tamperedMessageRejected());
     assertFalse(report.toJson().contains("synthetic payout instruction"));
   }
 }
