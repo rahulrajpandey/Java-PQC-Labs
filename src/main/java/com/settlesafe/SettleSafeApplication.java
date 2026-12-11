@@ -3,6 +3,7 @@ package com.settlesafe;
 import com.settlesafe.ch02.PqcToolboxDemo;
 import com.settlesafe.ch03.PqcPayoutEnvelopeDemo;
 import com.settlesafe.ch04.PqcDigitalSignatureDemo;
+import com.settlesafe.ch05.PqcHybridEnvelopeDemo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,6 +26,10 @@ public final class SettleSafeApplication {
       PqcDigitalSignatureDemo.main(new String[0]);
       return;
     }
+    if (args.length == 1 && "ch05".equals(args[0])) {
+      PqcHybridEnvelopeDemo.main(new String[0]);
+      return;
+    }
 
     SetupStatus status = status();
     LOGGER.info(
@@ -43,8 +48,8 @@ public final class SettleSafeApplication {
   record SetupStatus(String application, String message, String milestone, int javaFeatureVersion) {
     String toJson() {
       return """
-          {"application":"%s","javaFeatureVersion":%d,"message":"%s","milestone":"%s"}
-          """
+      {"application":"%s","javaFeatureVersion":%d,"message":"%s","milestone":"%s"}
+      """
           .formatted(application, javaFeatureVersion, message, milestone)
           .strip();
     }
