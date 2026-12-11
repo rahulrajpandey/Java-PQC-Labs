@@ -1,10 +1,11 @@
 package com.settlesafe;
 
 import com.settlesafe.ch02.PqcToolboxDemo;
+import com.settlesafe.ch03.PqcPayoutEnvelopeDemo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Small Java entry point used to check the setup before the book's labs begin. */
+/** Java entry point for the setup check and the chapter labs. */
 public final class SettleSafeApplication {
   private static final Logger LOGGER = LoggerFactory.getLogger(SettleSafeApplication.class);
 
@@ -13,6 +14,10 @@ public final class SettleSafeApplication {
   public static void main(String[] args) {
     if (args.length == 1 && "ch02".equals(args[0])) {
       PqcToolboxDemo.main(new String[0]);
+      return;
+    }
+    if (args.length == 1 && "ch03".equals(args[0])) {
+      PqcPayoutEnvelopeDemo.main(new String[0]);
       return;
     }
 
