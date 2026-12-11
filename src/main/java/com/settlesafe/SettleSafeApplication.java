@@ -2,6 +2,7 @@ package com.settlesafe;
 
 import com.settlesafe.ch02.PqcToolboxDemo;
 import com.settlesafe.ch03.PqcPayoutEnvelopeDemo;
+import com.settlesafe.ch04.PqcDigitalSignatureDemo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,6 +19,10 @@ public final class SettleSafeApplication {
     }
     if (args.length == 1 && "ch03".equals(args[0])) {
       PqcPayoutEnvelopeDemo.main(new String[0]);
+      return;
+    }
+    if (args.length == 1 && "ch04".equals(args[0])) {
+      PqcDigitalSignatureDemo.main(new String[0]);
       return;
     }
 

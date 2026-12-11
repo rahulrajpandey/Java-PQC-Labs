@@ -9,7 +9,7 @@ Hands-on Java labs for learning post-quantum cryptography. This repository is th
 - `src/` — the Java application and its smoke test.
 - `labs/` — runnable chapter instructions.
 - `docs/` — maintainer notes, Git workflow, and sanitized lab outputs.
-- `pom.xml` and `mvnw` — the Maven build and checked-in Maven Wrapper.
+- `pom.xml` and `mvnw` — the Maven build and checked-in Maven Wrapper. Bouncy Castle is included for the Chapter 4 SLH-DSA example; earlier chapters use the JDK's built-in services.
 - `Dockerfile` and `compose.yaml` — a restricted container for building and running the setup check.
 
 The setup checkpoint has no application framework. It uses Java 25 and Maven to build a small executable JAR, with SLF4J and Logback for console logging. The same SLF4J API can be used when Spring Boot is introduced in a later chapter.
