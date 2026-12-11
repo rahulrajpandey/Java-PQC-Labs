@@ -1,6 +1,6 @@
 # Chapter 2 — Standards and the Java Toolbox
 
-**Code snapshot:** `ch02-java-toolbox` (tag after the chapter commit)
+**Code snapshot:** [`ch02-java-toolbox`](../../README.md#check-out-a-chapter-tag)
 
 **Lab command:** `docker compose run --build --rm settlesafe ch02`
 
