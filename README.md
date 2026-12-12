@@ -52,17 +52,30 @@ Expected output:
 
 The command builds the JAR, runs its smoke test during the image build, starts the application once, prints its status, and removes the container. INFO log entries go to stderr; the JSON status goes to stdout. It publishes no ports and the runtime container has no network access.
 
-## Check out a chapter tag
+## Browse and check out chapter snapshots
 
-After the setup works, fetch tags and switch to the exact chapter snapshot linked from the chapter notes. For example:
+Each tag is a runnable checkpoint at the end of that chapter. Chapter 1 uses the `setup-v3` environment tag; its broader migration-inventory discussion is still being developed. The linked lab guide has that snapshot's commands and expected behavior.
+
+| Chapter | Focus | Snapshot tag | Lab guide |
+| --- | --- | --- | --- |
+| 1 | Quantum threat and Java baseline | `setup-v3` | [Chapter 1](labs/ch01-baseline/README.md) |
+| 2 | Java PQC toolbox | `ch02-java-toolbox` | [Chapter 2](labs/ch02-java-toolbox/README.md) |
+| 3 | ML-KEM payout envelope | `ch03-ml-kem-envelope` | [Chapter 3](labs/ch03-ml-kem-envelope/README.md) |
+| 4 | Digital signatures | `ch04-digital-signatures` | [Chapter 4](labs/ch04-digital-signatures/README.md) |
+| 5 | Hybrid crypto agility | `ch05-hybrid-crypto-agility` | [Chapter 5](labs/ch05-hybrid-crypto-agility/README.md) |
+| 6 | Keys, keystores, and certificates | `ch06-keys-keystores-certificates` | [Chapter 6](labs/ch06-keys-keystores-certificates/README.md) |
+| 7 | TLS-secured APIs and mTLS | `ch07-tls-secure-apis` | [Chapter 7](labs/ch07-tls-secure-apis/README.md) |
+| 8 | PQC-protected Kafka messages | `ch08-kafka-pqc-messaging` | [Chapter 8](labs/ch08-kafka-pqc-messaging/README.md) |
+| 9 | Kubernetes deployment | `ch09-kubernetes-deployment` | [Chapter 9](labs/ch09-kubernetes-deployment/README.md) |
+
+Fetch the tags, then switch to any snapshot by its tag:
 
 ```sh
 git fetch --tags
-git switch --detach ch02-java-toolbox
-docker compose run --build --rm settlesafe ch02
+git switch --detach ch07-tls-secure-apis
 ```
 
-The detached checkout lets you run that chapter's exact code without changing it. Return to the development branch with `git switch main`. To experiment from a tag, create your own branch: `git switch -c my-chapter-experiment ch02-java-toolbox`.
+The detached checkout lets you run that chapter's exact code without changing it. To experiment from a snapshot, create a branch from its tag, for example: `git switch -c my-chapter-experiment ch07-tls-secure-apis`.
 
 Chapter 6 uses the Java 25 JDK image to run `keytool` and the certificate lab:
 
