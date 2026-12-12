@@ -1,6 +1,6 @@
 # Java-PQC-Labs
 
-Hands-on Java labs for learning post-quantum cryptography. This repository is the companion codebase for the planned book *Quantum-Safe Java*. Its evolving sample project is **SettleSafe**, a fictional seller-payout platform used to explore cryptographic migration.
+Hands-on Java labs for learning post-quantum cryptography. The repository's evolving sample project is **SettleSafe**, a fictional seller-payout platform used to explore cryptographic migration.
 
 > Educational project only. SettleSafe is not a payment system and must not be used with real financial or personal data.
 
