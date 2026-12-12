@@ -9,8 +9,8 @@ Hands-on Java labs for learning post-quantum cryptography. The repository's evol
 - `src/` — the Java application and its smoke test.
 - `labs/` — runnable chapter instructions.
 - `docs/` — maintainer notes, Git workflow, and sanitized lab outputs.
-- `pom.xml` and `mvnw` — the Maven build and checked-in Maven Wrapper. Bouncy Castle is used for the Chapter 4 SLH-DSA and Chapter 5 X-Wing examples; earlier chapters use the JDK's built-in services.
-- `Dockerfile` and `compose.yaml` — a restricted container for building and running the setup check.
+- `pom.xml` and `mvnw` — the Maven build and checked-in Maven Wrapper. Bouncy Castle is used for the Chapter 4 SLH-DSA and Chapter 5 X-Wing examples; the other examples use JDK services.
+- `Dockerfile` and `compose.yaml` — restricted containers for building and running the setup check and chapter labs.
 
 The setup checkpoint has no application framework. It uses Java 25 and Maven to build a small executable JAR, with SLF4J and Logback for console logging. The same SLF4J API can be used when Spring Boot is introduced in a later chapter.
 
@@ -63,6 +63,12 @@ docker compose run --build --rm settlesafe ch02
 ```
 
 The detached checkout lets you run that chapter's exact code without changing it. Return to the development branch with `git switch main`. To experiment from a tag, create your own branch: `git switch -c my-chapter-experiment ch02-java-toolbox`.
+
+Chapter 6 uses the Java 25 JDK image to run `keytool` and the certificate lab:
+
+```sh
+docker compose run --build --rm ch06
+```
 
 ## Optional: build on your machine
 

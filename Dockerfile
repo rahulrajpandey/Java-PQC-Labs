@@ -14,3 +14,11 @@ ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
 COPY --from=build --chown=10001:10001 /workspace/target/settlesafe.jar /app/settlesafe.jar
 USER 10001:10001
 ENTRYPOINT ["java", "-jar", "/app/settlesafe.jar"]
+
+FROM eclipse-temurin:25-jdk-noble AS ch06
+WORKDIR /app
+COPY --from=build --chown=10001:10001 /workspace/target/settlesafe.jar /app/settlesafe.jar
+COPY --chown=10001:10001 labs/ch06-keys-keystores-certificates/run.sh /app/ch06.sh
+RUN chmod 0555 /app/ch06.sh
+USER 10001:10001
+ENTRYPOINT ["bash", "/app/ch06.sh"]

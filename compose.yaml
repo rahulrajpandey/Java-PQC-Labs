@@ -18,3 +18,23 @@ services:
     network_mode: none
     stop_grace_period: 20s
     restart: "no"
+  ch06:
+    build:
+      context: .
+      target: ch06
+    image: settlesafe:ch06
+    init: true
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    network_mode: none
+    stop_grace_period: 20s
+    restart: "no"
