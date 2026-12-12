@@ -30,3 +30,10 @@ COPY --chown=10001:10001 labs/ch07-tls-secure-apis/run.sh /app/ch07.sh
 RUN chmod 0555 /app/ch07.sh
 USER 10001:10001
 ENTRYPOINT ["bash", "/app/ch07.sh"]
+
+FROM eclipse-temurin:25-jre-noble AS ch08
+WORKDIR /app
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
+COPY --from=build --chown=10001:10001 /workspace/target/settlesafe.jar /app/settlesafe.jar
+USER 10001:10001
+ENTRYPOINT ["java", "-jar", "/app/settlesafe.jar", "ch08", "kafka:9092", "/run/kafka-certs/client-trust.p12", "changeit"]

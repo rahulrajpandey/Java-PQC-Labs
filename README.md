@@ -76,6 +76,15 @@ Chapter 7 adds a local HTTPS API and checks hybrid TLS negotiation:
 docker compose run --build --rm ch07
 ```
 
+Chapter 8 sends a versioned, ML-KEM-encrypted and ML-DSA-signed payout through Kafka over TLS:
+
+```sh
+docker compose run --build --rm ch08
+docker compose down -v
+```
+
+The first command starts a one-node Kafka broker on an internal Compose network. The second stops the broker and removes its temporary certificate and log volumes.
+
 ## Optional: build on your machine
 
 With JDK 25 installed, use the included Maven Wrapper:

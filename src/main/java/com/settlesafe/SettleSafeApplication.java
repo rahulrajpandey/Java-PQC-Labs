@@ -6,6 +6,7 @@ import com.settlesafe.ch04.PqcDigitalSignatureDemo;
 import com.settlesafe.ch05.PqcHybridEnvelopeDemo;
 import com.settlesafe.ch06.PqcKeyStoreDemo;
 import com.settlesafe.ch07.PqcTlsApiDemo;
+import com.settlesafe.ch08.PqcKafkaPayoutDemo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -38,6 +39,10 @@ public final class SettleSafeApplication {
     }
     if (args.length == 5 && "ch07".equals(args[0])) {
       PqcTlsApiDemo.main(new String[] {args[1], args[2], args[3], args[4]});
+      return;
+    }
+    if (args.length == 4 && "ch08".equals(args[0])) {
+      PqcKafkaPayoutDemo.main(new String[] {args[1], args[2], args[3]});
       return;
     }
 

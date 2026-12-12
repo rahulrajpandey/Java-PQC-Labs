@@ -58,3 +58,98 @@ services:
     network_mode: none
     stop_grace_period: 20s
     restart: "no"
+  ch08:
+    build:
+      context: .
+      target: ch08
+    image: settlesafe:ch08
+    init: true
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    stop_grace_period: 20s
+    restart: "no"
+    networks:
+      - ch08-internal
+    volumes:
+      - kafka-certs:/run/kafka-certs:ro
+    depends_on:
+      kafka:
+        condition: service_started
+  ch08-certs:
+    image: eclipse-temurin:25-jdk-noble
+    entrypoint: ["bash", "/scripts/create-certs.sh"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    volumes:
+      - ./labs/ch08-kafka-pqc-messaging/create-certs.sh:/scripts/create-certs.sh:ro
+      - kafka-certs:/run/kafka-certs
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    network_mode: none
+    restart: "no"
+  kafka:
+    image: apache/kafka:4.4.0
+    depends_on:
+      ch08-certs:
+        condition: service_completed_successfully
+    environment:
+      CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,SSL:SSL
+      KAFKA_LISTENERS: SSL://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: SSL://kafka:9092
+      KAFKA_INTER_BROKER_LISTENER_NAME: SSL
+      KAFKA_SSL_KEYSTORE_FILENAME: server.p12
+      KAFKA_SSL_KEY_CREDENTIALS: key-password.txt
+      KAFKA_SSL_KEYSTORE_CREDENTIALS: keystore-password.txt
+      KAFKA_SSL_KEYSTORE_TYPE: PKCS12
+      KAFKA_SSL_CLIENT_AUTH: none
+      KAFKA_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/client-trust.p12
+      KAFKA_SSL_TRUSTSTORE_TYPE: PKCS12
+      KAFKA_SSL_TRUSTSTORE_PASSWORD: changeit
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777
+    volumes:
+      - kafka-certs:/etc/kafka/secrets:ro
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 256
+    networks:
+      - ch08-internal
+    restart: "no"
+
+networks:
+  ch08-internal:
+    internal: true
+
+volumes:
+  kafka-certs:
