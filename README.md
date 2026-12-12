@@ -7,7 +7,7 @@ Hands-on Java labs for learning post-quantum cryptography. The repository's evol
 ## What is here
 
 - `src/` — the Java application and its smoke test.
-- `labs/` — runnable chapter instructions.
+- `labs/` — runnable chapter instructions, including the TLS 1.3 hybrid lab in Chapter 7.
 - `docs/` — maintainer notes, Git workflow, and sanitized lab outputs.
 - `pom.xml` and `mvnw` — the Maven build and checked-in Maven Wrapper. Bouncy Castle is used for the Chapter 4 SLH-DSA and Chapter 5 X-Wing examples; the other examples use JDK services.
 - `Dockerfile` and `compose.yaml` — restricted containers for building and running the setup check and chapter labs.
@@ -68,6 +68,12 @@ Chapter 6 uses the Java 25 JDK image to run `keytool` and the certificate lab:
 
 ```sh
 docker compose run --build --rm ch06
+```
+
+Chapter 7 adds a local HTTPS API and checks hybrid TLS negotiation:
+
+```sh
+docker compose run --build --rm ch07
 ```
 
 ## Optional: build on your machine

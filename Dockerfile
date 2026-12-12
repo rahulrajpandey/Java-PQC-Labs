@@ -22,3 +22,11 @@ COPY --chown=10001:10001 labs/ch06-keys-keystores-certificates/run.sh /app/ch06.
 RUN chmod 0555 /app/ch06.sh
 USER 10001:10001
 ENTRYPOINT ["bash", "/app/ch06.sh"]
+
+FROM eclipse-temurin:25-jdk-noble AS ch07
+WORKDIR /app
+COPY --from=build --chown=10001:10001 /workspace/target/settlesafe.jar /app/settlesafe.jar
+COPY --chown=10001:10001 labs/ch07-tls-secure-apis/run.sh /app/ch07.sh
+RUN chmod 0555 /app/ch07.sh
+USER 10001:10001
+ENTRYPOINT ["bash", "/app/ch07.sh"]
