@@ -7,6 +7,7 @@ import com.settlesafe.ch05.PqcHybridEnvelopeDemo;
 import com.settlesafe.ch06.PqcKeyStoreDemo;
 import com.settlesafe.ch07.PqcTlsApiDemo;
 import com.settlesafe.ch08.PqcKafkaPayoutDemo;
+import com.settlesafe.ch09.SettleSafeHttpService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,6 +18,10 @@ public final class SettleSafeApplication {
   private SettleSafeApplication() {}
 
   public static void main(String[] args) {
+    if (args.length == 1 && "serve".equals(args[0])) {
+      SettleSafeHttpService.serve();
+      return;
+    }
     if (args.length == 1 && "ch02".equals(args[0])) {
       PqcToolboxDemo.main(new String[0]);
       return;

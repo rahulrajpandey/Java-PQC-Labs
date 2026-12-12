@@ -84,6 +84,30 @@ Chapter 8 sends a versioned, ML-KEM-encrypted and ML-DSA-signed payout through K
 
 The helper runs the demo in an isolated Compose project and removes its Kafka broker, certificate container, and temporary volumes when it exits. Other chapter containers are unaffected.
 
+Chapter 9 deploys the core-Java status API to a local Kubernetes cluster using kind:
+
+```sh
+./labs/ch09-kubernetes-deployment/run.sh up
+```
+
+In a second terminal, start the local tunnel and leave it running:
+
+```sh
+./labs/ch09-kubernetes-deployment/run.sh port-forward
+```
+
+In a third terminal, send the HTTP request through that tunnel:
+
+```sh
+curl --fail http://127.0.0.1:18080/api/v1/status
+```
+
+The helper downloads pinned `kind` and `kubectl` binaries into the ignored `.tools/` directory, verifies their published SHA-256 checksums, and keeps its kubeconfig separate from your default contexts. Stop the local cluster when finished:
+
+```sh
+./labs/ch09-kubernetes-deployment/run.sh down
+```
+
 ## Optional: build on your machine
 
 With JDK 25 installed, use the included Maven Wrapper:

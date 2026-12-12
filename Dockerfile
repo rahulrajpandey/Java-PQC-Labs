@@ -37,3 +37,10 @@ ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
 COPY --from=build --chown=10001:10001 /workspace/target/settlesafe.jar /app/settlesafe.jar
 USER 10001:10001
 ENTRYPOINT ["java", "-jar", "/app/settlesafe.jar", "ch08", "kafka:9092", "/run/kafka-certs/client-trust.p12", "changeit"]
+
+FROM eclipse-temurin:25-jre-noble AS ch09
+WORKDIR /app
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
+COPY --from=build --chown=10001:10001 /workspace/target/settlesafe.jar /app/settlesafe.jar
+USER 10001:10001
+ENTRYPOINT ["java", "-jar", "/app/settlesafe.jar", "serve"]
