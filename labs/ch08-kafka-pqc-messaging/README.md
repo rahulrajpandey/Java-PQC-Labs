@@ -2,7 +2,7 @@
 
 **Code snapshot:** `ch08-kafka-pqc-messaging` (tag after the chapter is complete)
 
-**Lab command:** `docker compose run --build --rm ch08`
+**Lab command:** `./labs/ch08-kafka-pqc-messaging/run.sh`
 
 ## Chapter goal
 
@@ -52,15 +52,15 @@ The demo generates both key pairs for one local run. It demonstrates the message
 From the repository root, run:
 
 ```sh
-docker compose run --build --rm ch08
+./labs/ch08-kafka-pqc-messaging/run.sh
 ```
 
-Compose starts a one-node Kafka 4.4.0 broker, creates a temporary self-signed ECDSA certificate, and runs the Java client on a private internal network. The client trusts only that temporary broker certificate. The Kafka client-to-broker listener uses TLS; the controller listener stays inside the isolated Compose network. No broker port is published to the host.
+The helper starts an isolated Compose project with a one-node Kafka 4.4.0 broker, creates a temporary self-signed ECDSA certificate, and runs the Java client on a private internal network. The client trusts only that temporary broker certificate. The Kafka client-to-broker listener uses TLS; the controller listener stays inside the isolated Compose network. No broker port is published to the host.
 
-The command may leave the broker running so you can inspect its logs. When finished, stop the services and remove the temporary certificate and Kafka data volume:
+When the demo exits, the helper stops and removes the broker and certificate-generation container, then removes the temporary certificate volume. If the demo fails, it prints recent Compose logs before cleanup. The stack uses the dedicated `settlesafe-ch08` Compose project, so cleanup does not stop other chapters' containers. To inspect Kafka logs while the demo is running, use another terminal:
 
 ```sh
-docker compose down -v
+docker compose --project-name settlesafe-ch08 logs --follow kafka
 ```
 
 Expected observations:
@@ -78,8 +78,8 @@ The demo uses a compact, versioned Java binary envelope to keep attention on the
 
 ## What can go wrong
 
-- **The broker starts after the client.** A brief Kafka `Node -1 disconnected` warning can appear while the broker is starting; the app retries broker discovery for up to 45 seconds. If the final JSON result does not appear, inspect `docker compose logs kafka` and check that the `ch08-certs` service completed successfully.
-- **The TLS handshake rejects the broker certificate.** The generated certificate has `DNS:kafka` in its subject alternative names, and the client enables endpoint identification. If the error says the certificate signature or trust path is invalid, the persistent broker keystore and client truststore may be from different runs. Reset this lab's temporary state with `docker compose down -v`, then rerun it. Do not disable hostname checks to work around a mismatch.
+- **The broker starts after the client.** A brief Kafka `Node -1 disconnected` warning can appear while the broker is starting; the app retries broker discovery for up to 45 seconds. If the final JSON result does not appear, inspect `docker compose --project-name settlesafe-ch08 logs kafka` and check that the `ch08-certs` service completed successfully. The helper prints recent service logs automatically on failure.
+- **The TLS handshake rejects the broker certificate.** The generated certificate has `DNS:kafka` in its subject alternative names, and the client enables endpoint identification. If the error says the certificate signature or trust path is invalid, rerun the helper to create a fresh isolated stack and certificate. Do not disable hostname checks to work around a mismatch.
 - **A changed Kafka key or envelope is accepted.** The signature covers the record key and unsigned envelope bytes. The consumer verifies it before decrypting.
 - **A valid signature does not decrypt for this consumer.** The consumer may have the wrong ML-KEM private key. Key identity and key distribution are separate from signature verification.
 - **A consumer cannot parse a new envelope version.** Version negotiation and staged deployments must be planned before producers emit a new format.

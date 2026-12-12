@@ -79,11 +79,10 @@ docker compose run --build --rm ch07
 Chapter 8 sends a versioned, ML-KEM-encrypted and ML-DSA-signed payout through Kafka over TLS:
 
 ```sh
-docker compose run --build --rm ch08
-docker compose down -v
+./labs/ch08-kafka-pqc-messaging/run.sh
 ```
 
-The first command starts a one-node Kafka broker on an internal Compose network. The second stops the broker and removes its temporary certificate and log volumes.
+The helper runs the demo in an isolated Compose project and removes its Kafka broker, certificate container, and temporary volumes when it exits. Other chapter containers are unaffected.
 
 ## Optional: build on your machine
 
