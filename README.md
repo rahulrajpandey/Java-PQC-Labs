@@ -12,7 +12,7 @@ Hands-on Java labs for learning post-quantum cryptography. The repository's evol
 - `pom.xml` and `mvnw` — the Maven build and checked-in Maven Wrapper. Bouncy Castle is used for the Chapter 4 SLH-DSA and Chapter 5 X-Wing examples; the other examples use JDK services.
 - `Dockerfile` and `compose.yaml` — restricted containers for building and running the setup check and chapter labs.
 
-The setup checkpoint has no application framework. It uses Java 25 and Maven to build a small executable JAR, with SLF4J and Logback for console logging. The same SLF4J API can be used when Spring Boot is introduced in a later chapter.
+The setup checkpoint uses Java 25 and Maven to build a small executable JAR. SLF4J and Logback provide console logging throughout the project.
 
 ## Machine prerequisites
 

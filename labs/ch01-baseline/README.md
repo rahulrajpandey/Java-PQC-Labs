@@ -16,7 +16,7 @@ The first standardized post-quantum algorithms give developers practical buildin
 
 ## SettleSafe starting point
 
-SettleSafe is a fictional seller-payout application used only with synthetic data. At this checkpoint it is intentionally a small Java executable: there is no Spring application, HTTP API, database, or real payout flow. The project uses Maven to build and verify the JAR, Java 25 as its runtime baseline, and SLF4J with Logback for console logging.
+SettleSafe is a fictional seller-payout application used only with synthetic data. At this checkpoint it is intentionally a small Java executable with no HTTP API, database, or real payout flow. The project uses Maven to build and verify the JAR, Java 25 as its runtime baseline, and SLF4J with Logback for console logging.
 
 The `setup-v3` tag is the reproducible environment checkpoint. It confirms that the project can build, run, and print a status response. It is not the complete Chapter 1 application inventory and does not yet demonstrate PQC.
 

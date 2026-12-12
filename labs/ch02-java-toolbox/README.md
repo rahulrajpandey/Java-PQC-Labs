@@ -16,7 +16,7 @@ By the end, a reader should be able to:
 - interpret the lengths and boolean results printed by the lab; and
 - explain why this short demonstration is not yet an application encryption design.
 
-The chapter stays with core Java. SettleSafe is a plain Java command in the existing executable JAR; it does not start Spring or a web server. Later chapters can build application layers on top of these primitives once the reader has seen what the Java security APIs do.
+The chapter stays with core Java. SettleSafe is a plain Java command in the existing executable JAR. Later chapters apply these primitives to secure APIs and messaging once readers have seen what the Java security APIs do.
 
 ## The standards landscape
 
@@ -65,7 +65,7 @@ This negative case is useful because it makes verification concrete: the signatu
 
 ## Java's security toolbox
 
-The code uses standard Java security entry points rather than a framework:
+The code uses standard Java security entry points:
 
 - `KeyPairGenerator` creates the ML-KEM and ML-DSA key pairs.
 - `NamedParameterSpec` selects ML-KEM-768 and ML-DSA-65.

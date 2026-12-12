@@ -14,8 +14,8 @@ This file is for people maintaining the code and publishing chapter snapshots. T
 - Dependabot is configured in `.github/dependabot.yml` to open weekly update pull requests for Maven dependencies, Docker base images, and GitHub Actions.
 - Enable **Dependency graph**, **Dependabot alerts**, and **Dependabot security updates** in the GitHub repository's **Settings → Code security and analysis**. The YAML config schedules version-update PRs; the repository setting enables vulnerability alerts and security-fix PRs.
 - Review update PRs and vulnerability alerts. Run CI and inspect dependency changes before merging; do not merge updates blindly.
-- Keep the setup project free of runtime framework dependencies. Add a framework only in the chapter that first teaches and uses it, and document why it is needed.
-- Application code uses the SLF4J API with Logback as the current backend. When Spring Boot is introduced, let its dependency management align the logging versions and retain the SLF4J calls in application code.
+- Keep dependencies limited to the libraries a chapter uses and explains.
+- Application code uses the SLF4J API with Logback as the logging backend. Keep those logging calls consistent across the labs.
 - Follow [SECURITY.md](../SECURITY.md) for reporting vulnerabilities. This is an educational project and must not handle real financial or personal data.
 
 ## Branches and chapter snapshots

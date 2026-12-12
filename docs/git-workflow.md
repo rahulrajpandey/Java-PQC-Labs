@@ -23,7 +23,7 @@ git push origin main
 
 ## Chapter snapshots
 
-The canonical environment-check snapshot is `setup-v3`. It uses Java 25, Maven, and the Maven Wrapper in a restricted container, with no framework or runtime-library dependencies. Later chapter snapshots add only the dependencies they need. After a chapter's code, notes, and verification are complete on `main`, create an annotated tag at that commit and push it. For example:
+The canonical environment-check snapshot is `setup-v3`. It uses Java 25 and Maven in a restricted container, with SLF4J and Logback for logging. Later chapter snapshots add only the dependencies their labs need. After a chapter's code, notes, and verification are complete on `main`, create an annotated tag at that commit and push it. For example:
 
 ```sh
 git tag -a ch02-java-toolbox -m "Chapter 2: Standards and Java toolbox"

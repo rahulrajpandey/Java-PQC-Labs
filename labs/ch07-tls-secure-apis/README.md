@@ -27,7 +27,7 @@ The JDK 25.0.5 update adds TLS 1.3 hybrid key exchange groups. The base Java 25 
 
 | Covered here | Deferred |
 | --- | --- |
-| TLS 1.3 HTTPS with Java's built-in JSSE and `HttpClient` | Spring Boot, production reverse proxies, ingress, and service meshes |
+| TLS 1.3 HTTPS with Java's built-in JSSE and `HttpClient` | Production reverse proxies, ingress, and service meshes |
 | Hybrid key exchange using `X25519MLKEM768` | ML-DSA certificate authentication in TLS |
 | Temporary ECDSA server and client certificates with reciprocal trust | Production CA lifecycle, revocation, and client identity governance |
 | mTLS success and missing-client-certificate rejection | Mapping certificate identities to users, roles, and application permissions |

@@ -16,7 +16,7 @@ By the end, readers should be able to:
 - verify that the intended recipient recovers the original synthetic payload; and
 - observe that changing ciphertext causes authenticated decryption to fail.
 
-This is a focused core-Java lab. It does not add Spring, a database, a network service, a third-party provider, or real payment data.
+This is a focused core-Java lab. It does not add a database, a network service, a third-party provider, or real payment data.
 
 ## The SettleSafe story
 

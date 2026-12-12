@@ -16,7 +16,7 @@ Readers will:
 - compare public-key encoding and signature sizes from both providers; and
 - explain why verification alone does not establish the signer's identity or business authority.
 
-The lab uses synthetic payout bytes, ephemeral keys, core Java JCA APIs, and one explicitly selected third-party provider for SLH-DSA. It does not start Spring, connect to a payment service, or persist keys.
+The lab uses synthetic payout bytes, ephemeral keys, core Java JCA APIs, and one explicitly selected third-party provider for SLH-DSA. It does not connect to a payment service or persist keys.
 
 ## The SettleSafe story
 
