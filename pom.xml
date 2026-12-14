@@ -13,7 +13,7 @@
         <maven.compiler.release>25</maven.compiler.release>
         <junit.version>6.1.3</junit.version>
         <slf4j.version>2.0.20</slf4j.version>
-        <logback.version>1.6.5</logback.version>
+        <logback.version>1.6.8</logback.version>
         <bouncycastle.version>1.87</bouncycastle.version>
         <kafka.version>4.4.0</kafka.version>
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
